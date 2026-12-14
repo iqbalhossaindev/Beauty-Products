@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Us | AUREZA</title>
+<link rel="canonical" href="https://aureza.com.bd/contact.html">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div id="site-header"></div>
+<main class="wrap section" style="max-width:720px"><h1 style="margin-bottom:12px">Contact Us</h1>
+<p>Email: <a href="mailto:support@aureza.com.bd"><strong>support@aureza.com.bd</strong></a></p>
+<p class="brand" style="margin:6px 0 14px">WhatsApp, Facebook and Instagram links will be added once the business accounts are confirmed.</p>
+<form class="box" id="f"><div class="row2"><div class="field"><label>Name *</label><input required></div><div class="field"><label>Email *</label><input type="email" required></div></div>
+<div class="row2"><div class="field"><label>Phone</label><input inputmode="tel"></div><div class="field"><label>Order ID (optional)</label><input></div></div>
+<div class="field"><label>Subject *</label><input required></div><div class="field"><label>Message *</label><textarea rows="5" required></textarea></div>
+<button class="btn">Send message</button></form>
+<div class="notice" style="margin-top:12px">The form is not connected to a backend yet, so messages are not stored or sent. Please email support@aureza.com.bd directly.</div>
+</main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+<script>document.addEventListener("aureza:ready",()=>{AUREZA.$("#f").onsubmit=e=>{e.preventDefault();AUREZA.toast("Not connected yet — please email support@aureza.com.bd")}})</script>
+</body></html>

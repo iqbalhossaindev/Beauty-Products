@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track Your Order | AUREZA</title>
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div id="site-header"></div>
+<main class="wrap section" style="max-width:720px"><h1 style="margin-bottom:16px">Track Your Order</h1><div id="view"></div></main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+<script>
+document.addEventListener("aureza:ready",()=>{
+  const A=AUREZA,$=A.$,u=new URLSearchParams(location.search);
+  const STAGES=["Order Placed","Order Confirmed","Processing","Ready for Shipment","Shipped","Out for Delivery","Delivered"];
+  const show=(o)=>{
+    const cur=o.history[o.history.length-1].status;
+    $("#res").innerHTML=`<div class="box" style="margin-top:14px"><strong>${A.esc(o.id)}</strong>
+      <p class="brand">Placed ${new Date(o.placed).toLocaleString()}</p>
+      <div class="status">${STAGES.map(s=>`<span class="${s===cur?"cur":""}">${s}</span>`).join("")}</div>
+      <p style="margin-top:12px;font-size:.88rem">Current status: <strong>${A.esc(cur)}</strong>. Status changes are made by an administrator; none have been made for this order yet.</p>
+      <hr style="border:0;border-top:1px solid var(--beige);margin:12px 0">
+      ${o.items.map(i=>`<div class="sum"><span>${A.esc(i.name)} (${A.esc(i.variant)}) × ${i.qty}</span><span>${A.fmt(i.unit*i.qty)}</span></div>`).join("")}
+      <div class="sum"><span>Delivery (${A.esc(o.zone)})</span><span>${A.fmt(o.delivery)}</span></div>
+      <div class="sum total"><span>Total</span><span>${A.fmt(o.total)}</span></div>
+      <p class="brand" style="margin-top:6px">Payment: ${A.esc(o.payment)} — ${A.esc(o.paymentStatus)}</p></div>`};
+  const find=(id,ph)=>A.load("az_orders",[]).find(o=>o.id.toLowerCase()===id.trim().toLowerCase()&&o.customer.phone.replace(/\D/g,"").slice(-10)===ph.replace(/\D/g,"").slice(-10));
+  $("#view").innerHTML=`${u.get("done")?'<div class="notice"><strong>Demo order recorded in this browser.</strong> No confirmation email or invoice was sent and no payment was taken.</div>':""}
+    <form id="f" class="box"><div class="field"><label>Order ID</label><input id="oid" required value="${A.esc(u.get("id")||"")}"></div>
+    <div class="field"><label>Phone number used for the order</label><input id="ph" required inputmode="tel"></div>
+    <button class="btn">Track order</button></form><div id="res"></div>
+    <p class="brand" style="margin-top:12px">In production, tracking checks the database and requires the order ID plus the verified phone number or a signed-in account.</p>`;
+  $("#f").onsubmit=e=>{e.preventDefault();const o=find($("#oid").value,$("#ph").value);
+    if(o)show(o);else $("#res").innerHTML='<div class="notice err">No matching order found. Check the order ID and phone number.</div>'};
+});
+</script></body></html>

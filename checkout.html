@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout | AUREZA</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div id="site-header"></div>
+<main class="wrap section"><h1 style="margin-bottom:16px">Checkout</h1><div id="view"></div></main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+<script>
+document.addEventListener("aureza:ready",()=>{
+  const A=AUREZA,$=A.$,v=$("#view"),t0=A.totals();
+  if(!t0.lines.length){v.innerHTML='<div class="empty">Your cart is empty. <a href="shop.html">Shop now</a></div>';return}
+  const zone=()=>A.C.delivery.find(d=>d.id===$("#zone").value);
+  v.innerHTML=`<div class="notice">Prototype: orders are saved in this browser only. No payment is taken, no email is sent, and the order is not real.</div>
+  <form id="f" class="two" novalidate><div class="box">
+    <div class="row2"><div class="field"><label>Full name *</label><input name="name" required></div>
+    <div class="field"><label>Mobile (+880) *</label><input name="phone" required inputmode="tel" placeholder="01XXXXXXXXX"></div></div>
+    <div class="field"><label>Email *</label><input name="email" type="email" required></div>
+    <div class="row2"><div class="field"><label>Division *</label><input name="division" required></div><div class="field"><label>District *</label><input name="district" required></div></div>
+    <div class="row2"><div class="field"><label>Upazila / Thana *</label><input name="upazila" required></div><div class="field"><label>Area *</label><input name="area" required></div></div>
+    <div class="field"><label>Street address, house / building *</label><input name="street" required></div>
+    <div class="field"><label>Delivery zone *</label><select id="zone">${A.C.delivery.map(d=>`<option value="${d.id}">${d.label} — ${A.fmt(d.fee)} (${d.eta})</option>`).join("")}</select></div>
+    <div class="field"><label>Delivery instructions</label><textarea name="notes" rows="2"></textarea></div>
+    <h3 style="margin:14px 0 8px">Payment</h3>
+    ${A.C.payments.map(p=>`<label class="pay ${p.enabled?"":"off"}"><input type="radio" name="pay" value="${p.id}" ${p.enabled?"checked":"disabled"}> ${p.label}${p.enabled?"":" — not connected yet"}</label>`).join("")}
+  </div><div class="box" id="sum"></div></form>`;
+  const sum=()=>{const t=A.totals(),z=zone();$("#sum").innerHTML=`<h3 style="margin-bottom:10px">Your order</h3>`+
+    t.lines.map(l=>`<div class="sum"><span>${A.esc(l.p.name)} (${A.esc(l.v)}) × ${l.q}</span><span>${A.fmt(A.unit(l.p)*l.q)}</span></div>`).join("")+
+    `<div class="sum"><span>Subtotal</span><span>${A.fmt(t.subtotal)}</span></div>
+     ${t.saleDiscount?`<div class="sum"><span>Discounts</span><span>−${A.fmt(t.saleDiscount)}</span></div>`:""}
+     <div class="sum"><span>Delivery</span><span>${A.fmt(z.fee)}</span></div>
+     <div class="sum total"><span>Total payable</span><span>${A.fmt(t.net+z.fee)}</span></div>
+     <button class="btn" id="go" style="width:100%;margin-top:12px">Place order (Cash on Delivery)</button>`;
+    $("#go").onclick=submit};
+  let busy=false;
+  const submit=e=>{
+    e.preventDefault();if(busy)return;
+    const f=$("#f"),d=Object.fromEntries(new FormData(f));
+    if(!f.checkValidity()){f.reportValidity();return}
+    if(!/^(\+?880|0)1[3-9]\d{8}$/.test((d.phone||"").replace(/[\s-]/g,""))){A.toast("Enter a valid Bangladesh mobile number");return}
+    const t=A.totals();
+    for(const l of t.lines){if(l.q>A.stockOf(l.p,l.v)){A.toast("Stock changed for "+l.p.name);return}}
+    busy=true;$("#go").disabled=true; // blocks duplicate submits
+    const z=zone(),id="AZ-DEMO-"+Date.now().toString(36).toUpperCase();
+    const order={id,placed:new Date().toISOString(),customer:{name:d.name,phone:d.phone,email:d.email},
+      address:[d.street,d.area,d.upazila,d.district,d.division].join(", "),notes:d.notes,zone:z.label,
+      items:t.lines.map(l=>({name:l.p.name,variant:l.v,qty:l.q,unit:A.unit(l.p)})),
+      subtotal:t.subtotal,discount:t.saleDiscount,delivery:z.fee,total:t.net+z.fee,
+      payment:"Cash on Delivery",paymentStatus:"Pending",
+      history:[{status:"Order Placed",at:new Date().toISOString()}]};
+    const o=A.load("az_orders",[]);o.unshift(order);A.save("az_orders",o);A.save("az_cart",[]);
+    location.href="track.html?id="+id+"&done=1";
+  };
+  $("#f").onsubmit=submit;$("#zone").onchange=sum;sum();
+});
+</script></body></html>

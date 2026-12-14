@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AUREZA — Information</title>
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div id="site-header"></div>
+<main class="wrap section info" style="max-width:760px"><h1 id="t"></h1><div id="c"></div></main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+<script>
+/* DRAFT policy text for the business to review with a lawyer before launch. Admin-editable in production. */
+const PAGES={
+about:["About AUREZA","<p>AUREZA is an online beauty and personal-care store for Bangladesh. Our promise: <em>Beauty Without Doubt.</em></p><p>Company story, team and sourcing details will be added by the business. Nothing here has been written on its behalf beyond this draft.</p>"],
+authenticity:["Our Authenticity Promise","<p>Authenticity is central to AUREZA. A product shows an authenticity statement only after an administrator verifies and approves it, with supporting documents where available.</p><p>Until then, product pages say that authenticity information has not been verified yet. We do not publish supplier names, certificates or sourcing claims that have not been confirmed.</p>"],
+faq:["Frequently Asked Questions","<h2>How do I pay?</h2><p>Cash on Delivery is available in this prototype. bKash, Nagad, Rocket and gateway payments will be enabled after the provider integrations are connected and tested.</p><h2>How long does delivery take?</h2><p>Inside Dhaka 1–2 working days; outside Dhaka 3–5 working days (configurable, draft values).</p><h2>How can I contact support?</h2><p>Email support@aureza.com.bd.</p>"],
+shipping:["Shipping Policy","<ul><li>Inside Dhaka: ৳70, 1–2 working days.</li><li>Outside Dhaka: ৳130, 3–5 working days.</li></ul><p>Charges and zones are placeholders and will be configurable by administrators.</p>"],
+returns:["Return &amp; Refund Policy","<p>Draft placeholder. The business must define the return window, eligible conditions and refund method (original payment method or other) before launch.</p>"],
+privacy:["Privacy Policy","<p>Draft placeholder. We intend to collect only what is needed to process orders and support customers (name, contact details, delivery address). The final policy must be reviewed by a qualified professional.</p>"],
+terms:["Terms &amp; Conditions","<p>Draft placeholder. Final terms must be prepared and reviewed by a qualified professional before launch.</p>"]};
+const p=new URLSearchParams(location.search).get("p"),d=PAGES[p]||PAGES.about;
+document.title=d[0].replace(/&amp;/g,"&")+" | AUREZA";
+document.getElementById("t").innerHTML=d[0];document.getElementById("c").innerHTML=d[1];
+</script></body></html>

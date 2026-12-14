@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AUREZA — Beauty Without Doubt | Beauty Products Online Bangladesh</title>
+<meta name="description" content="AUREZA is an online beauty and personal-care store for Bangladesh: skincare, makeup, haircare, bodycare and fragrance.">
+<link rel="canonical" href="https://aureza.com.bd/">
+<meta property="og:title" content="AUREZA — Beauty Without Doubt."><meta property="og:url" content="https://aureza.com.bd/"><meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AUREZA","url":"https://aureza.com.bd","slogan":"Beauty Without Doubt."}</script>
+</head><body>
+<div id="site-header"></div>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">AUREZA</div>
+  <h1>Beauty Without Doubt.</h1>
+  <p>Skincare, makeup, haircare, bodycare and fragrance — delivered across Bangladesh.</p>
+  <a class="btn" href="shop.html">Shop Now</a>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2>Shop by category</h2></div>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+  <div class="section-head"><h2>Best sellers</h2><a href="shop.html?sort=pop">View all</a></div>
+  <div class="grid" id="best"></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2>New arrivals</h2><a href="shop.html?sort=new">View all</a></div>
+  <div class="grid" id="new"></div>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+  <div class="section-head"><h2>Special offers</h2><a href="shop.html?offers=1">View all</a></div>
+  <div class="grid" id="offers"></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2>Why shop with AUREZA</h2></div>
+  <div class="trust">
+    <div><strong>Authenticity</strong>Authenticity details are shown only once verified by our team.</div>
+    <div><strong>Secure shopping</strong>Server-side validation of prices, stock and coupons.</div>
+    <div><strong>Delivery</strong>Inside and outside Dhaka. Charges shown at checkout.</div>
+    <div><strong>Support</strong>Reach us at support@aureza.com.bd.</div>
+    <div><strong>Returns</strong>See our Return &amp; Refund Policy.</div>
+  </div>
+  <div class="notice" style="margin-top:20px">Customer reviews will appear here after verified purchasers submit them. No reviews exist yet.</div>
+</div></section>
+
+<section class="section alt"><div class="wrap" style="max-width:520px;text-align:center">
+  <h2>Newsletter</h2><p style="color:var(--muted);margin:8px 0 14px">Subscriptions are not connected yet in this prototype.</p>
+  <form onsubmit="event.preventDefault();AUREZA.toast('Newsletter signup is not connected yet')"><div class="field"><input type="email" placeholder="Your email" required aria-label="Email"></div><button class="btn">Subscribe</button></form>
+</div></section>
+<div id="site-footer"></div>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+<script>
+document.addEventListener("aureza:ready",()=>{
+  const A=AUREZA,$=A.$;
+  $("#cats").innerHTML=A.CATS.map(c=>`<a class="cat" href="shop.html?cat=${c.slug}">${c.name}</a>`).join("");
+  const put=(id,list)=>{const el=$(id);el.innerHTML=list.slice(0,4).map(A.card).join("");A.bindCards(el)};
+  put("#best",[...A.P].sort((a,b)=>b.pop-a.pop));
+  put("#new",[...A.P].sort((a,b)=>b.added.localeCompare(a.added)));
+  put("#offers",A.P.filter(p=>p.sale));
+});
+</script></body></html>

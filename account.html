@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Account | AUREZA</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div id="site-header"></div>
+<main class="wrap section" style="max-width:760px"><h1 style="margin-bottom:16px">My Account</h1>
+<div class="notice err"><strong>Not connected.</strong> Registration, email OTP verification and login need the backend (see README → Roadmap). OTPs are generated and hashed server-side and sent from accounts@aureza.com.bd only after email hosting, SPF, DKIM and DMARC are verified. Nothing is sent from this prototype.</div>
+<div class="box" style="margin-top:14px"><h3 style="margin-bottom:10px">Register (disabled)</h3>
+  <div class="field"><label>Full name</label><input disabled></div><div class="field"><label>Email</label><input disabled></div>
+  <div class="field"><label>Mobile</label><input disabled></div><div class="field"><label>Password</label><input type="password" disabled></div>
+  <button class="btn" disabled>Create account</button></div>
+<div class="box" style="margin-top:14px"><h3 style="margin-bottom:10px">Orders placed in this browser (demo)</h3><div id="orders"></div></div>
+</main>
+<div id="site-footer"></div>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+<script>
+document.addEventListener("aureza:ready",()=>{
+  const A=AUREZA,o=A.load("az_orders",[]);
+  A.$("#orders").innerHTML=o.length?o.map(x=>`<div class="sum"><a href="track.html?id=${encodeURIComponent(x.id)}">${A.esc(x.id)}</a><span>${A.fmt(x.total)}</span></div>`).join("")+'<p class="brand">Invoice PDFs are not generated in the prototype.</p>':"No demo orders yet.";
+});
+</script></body></html>
