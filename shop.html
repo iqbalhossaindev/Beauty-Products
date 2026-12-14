@@ -38,7 +38,7 @@ document.addEventListener("aureza:ready",()=>{
     const s=$("#sort").value;
     r.sort(s==="lo"?(a,b)=>A.unit(a)-A.unit(b):s==="hi"?(a,b)=>A.unit(b)-A.unit(a):s==="new"?(a,b)=>b.added.localeCompare(a.added):(a,b)=>b.pop-a.pop);
     const c=A.CATS.find(x=>x.slug===cat);$("#title").textContent=c?c.name:"Shop All";$("#crumb").textContent=c?c.name:"Shop All";
-    $("#count").textContent=r.length+" product"+(r.length===1?"":"s")+" (demo data)";
+    $("#count").textContent=r.length+" product"+(r.length===1?"":"s")+"";
     $("#list").innerHTML=r.length?r.map(A.card).join(""):'<div class="empty">No products match your filters.</div>';
     A.bindCards($("#list"));
   };

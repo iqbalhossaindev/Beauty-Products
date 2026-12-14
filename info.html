@@ -9,13 +9,13 @@
 <script>
 /* DRAFT policy text for the business to review with a lawyer before launch. Admin-editable in production. */
 const PAGES={
-about:["About AUREZA","<p>AUREZA is an online beauty and personal-care store for Bangladesh. Our promise: <em>Beauty Without Doubt.</em></p><p>Company story, team and sourcing details will be added by the business. Nothing here has been written on its behalf beyond this draft.</p>"],
+about:["About AUREZA","<p>AUREZA is an online beauty and personal-care store for Bangladesh. Our promise: <em>Beauty Without Doubt.</em></p><p>For any question, email support@aureza.com.bd.</p>"],
 authenticity:["Our Authenticity Promise","<p>Authenticity is central to AUREZA. A product shows an authenticity statement only after an administrator verifies and approves it, with supporting documents where available.</p><p>Until then, product pages say that authenticity information has not been verified yet. We do not publish supplier names, certificates or sourcing claims that have not been confirmed.</p>"],
-faq:["Frequently Asked Questions","<h2>How do I pay?</h2><p>Cash on Delivery is available in this prototype. bKash, Nagad, Rocket and gateway payments will be enabled after the provider integrations are connected and tested.</p><h2>How long does delivery take?</h2><p>Inside Dhaka 1–2 working days; outside Dhaka 3–5 working days (configurable, draft values).</p><h2>How can I contact support?</h2><p>Email support@aureza.com.bd.</p>"],
-shipping:["Shipping Policy","<ul><li>Inside Dhaka: ৳70, 1–2 working days.</li><li>Outside Dhaka: ৳130, 3–5 working days.</li></ul><p>Charges and zones are placeholders and will be configurable by administrators.</p>"],
-returns:["Return &amp; Refund Policy","<p>Draft placeholder. The business must define the return window, eligible conditions and refund method (original payment method or other) before launch.</p>"],
-privacy:["Privacy Policy","<p>Draft placeholder. We intend to collect only what is needed to process orders and support customers (name, contact details, delivery address). The final policy must be reviewed by a qualified professional.</p>"],
-terms:["Terms &amp; Conditions","<p>Draft placeholder. Final terms must be prepared and reviewed by a qualified professional before launch.</p>"]};
+faq:["Frequently Asked Questions","<h2>How do I pay?</h2><p>Cash on Delivery is the available payment method. bKash, Nagad, Rocket and gateway payments will be enabled after the provider integrations are connected and tested.</p><h2>How long does delivery take?</h2><p>Inside Dhaka 1–2 working days; outside Dhaka 3–5 working days.</p><h2>How can I contact support?</h2><p>Email support@aureza.com.bd.</p>"],
+shipping:["Shipping Policy","<ul><li>Inside Dhaka: ৳70, 1–2 working days.</li><li>Outside Dhaka: ৳130, 3–5 working days.</li></ul><p>Delivery charges may change; the charge is always shown at checkout.</p>"],
+returns:["Return &amp; Refund Policy","<p>Our full return and refund terms are being finalised. For any return or refund question, email support@aureza.com.bd.</p>"],
+privacy:["Privacy Policy","<p>We collect only what is needed to process orders and support customers (name, contact details, delivery address). Our full Privacy Policy is being finalised; questions can be sent to support@aureza.com.bd.</p>"],
+terms:["Terms &amp; Conditions","<p>Our full Terms &amp; Conditions are being finalised. Questions can be sent to support@aureza.com.bd.</p>"]};
 const p=new URLSearchParams(location.search).get("p"),d=PAGES[p]||PAGES.about;
 document.title=d[0].replace(/&amp;/g,"&")+" | AUREZA";
 document.getElementById("t").innerHTML=d[0];document.getElementById("c").innerHTML=d[1];

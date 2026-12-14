@@ -22,11 +22,11 @@ document.addEventListener("aureza:ready",()=>{
       <div class="sum total"><span>Total</span><span>${A.fmt(o.total)}</span></div>
       <p class="brand" style="margin-top:6px">Payment: ${A.esc(o.payment)} — ${A.esc(o.paymentStatus)}</p></div>`};
   const find=(id,ph)=>A.load("az_orders",[]).find(o=>o.id.toLowerCase()===id.trim().toLowerCase()&&o.customer.phone.replace(/\D/g,"").slice(-10)===ph.replace(/\D/g,"").slice(-10));
-  $("#view").innerHTML=`${u.get("done")?'<div class="notice"><strong>Demo order recorded in this browser.</strong> No confirmation email or invoice was sent and no payment was taken.</div>':""}
+  $("#view").innerHTML=`${u.get("done")?'<div class="notice"><strong>Order details saved on this device.</strong> Order submission to our team is still being set up, so please also email support@aureza.com.bd with your order ID to confirm it.</div>':""}
     <form id="f" class="box"><div class="field"><label>Order ID</label><input id="oid" required value="${A.esc(u.get("id")||"")}"></div>
     <div class="field"><label>Phone number used for the order</label><input id="ph" required inputmode="tel"></div>
     <button class="btn">Track order</button></form><div id="res"></div>
-    <p class="brand" style="margin-top:12px">In production, tracking checks the database and requires the order ID plus the verified phone number or a signed-in account.</p>`;
+    `;
   $("#f").onsubmit=e=>{e.preventDefault();const o=find($("#oid").value,$("#ph").value);
     if(o)show(o);else $("#res").innerHTML='<div class="notice err">No matching order found. Check the order ID and phone number.</div>'};
 });

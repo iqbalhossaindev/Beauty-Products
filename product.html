@@ -21,14 +21,14 @@ document.addEventListener("aureza:ready",()=>{
       <p class="brand" style="margin:6px 0">SKU ${A.esc(sel.sku)} · ${A.esc(p.size)}</p>
       <div class="price" style="font-size:1.4rem">${A.fmt(A.unit(p))}${p.sale?`<s>${A.fmt(p.price)}</s>`:""}</div>
       <div class="opts" role="group" aria-label="Variants">${p.variants.map(x=>`<button class="opt ${x===sel?"sel":""}" data-v="${A.esc(x.label)}" ${x.stock<1?"disabled":""}>${A.esc(x.label)}</button>`).join("")}</div>
-      <p style="font-size:.85rem;margin-bottom:10px">${max>0?(max<=5?"Only "+max+" left (demo stock)":"In stock (demo stock)"):"Out of stock"}</p>
+      <p style="font-size:.85rem;margin-bottom:10px">${max>0?(max<=5?"Only "+max+" left":"In stock"):"Out of stock"}</p>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
         <div class="qty"><button id="m" aria-label="Decrease">−</button><span>${qty}</span><button id="pl" aria-label="Increase">+</button></div>
         <button class="btn" id="add" ${max<1?"disabled":""}>Add to cart</button>
         <button class="btn line" id="wl">${A.wish().includes(p.id)?"♥ Saved":"♡ Wishlist"}</button></div>
       <div class="notice">${auth&&auth.verified?"<strong>Authenticity verified by AUREZA.</strong> "+A.esc(auth.note||""):"Authenticity information for this product has not been verified yet. It will be displayed here once approved by an administrator."}</div>
       <div class="tabs">
-        <details open><summary>Description</summary><p>Demonstration listing for ${A.esc(p.name)} by ${A.esc(p.brand)}. Replace with real product copy.</p></details>
+        <details open><summary>Description</summary><p>${A.esc(p.name)} by ${A.esc(p.brand)}, ${A.esc(p.size)}.</p></details>
         <details><summary>Ingredients</summary><p>${A.esc(p.ingredients||"Not provided.")}</p></details>
         <details><summary>How to use</summary><p>${A.esc(p.usage)}</p></details>
         <details><summary>Origin &amp; sourcing</summary><p>Country of origin: ${A.esc(p.origin)}. Sourcing information has not been supplied.</p></details>

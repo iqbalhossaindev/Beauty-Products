@@ -11,7 +11,7 @@ document.addEventListener("aureza:ready",()=>{
   const A=AUREZA,$=A.$,v=$("#view"),t0=A.totals();
   if(!t0.lines.length){v.innerHTML='<div class="empty">Your cart is empty. <a href="shop.html">Shop now</a></div>';return}
   const zone=()=>A.C.delivery.find(d=>d.id===$("#zone").value);
-  v.innerHTML=`<div class="notice">Prototype: orders are saved in this browser only. No payment is taken, no email is sent, and the order is not real.</div>
+  v.innerHTML=`<div class="notice">Online order submission is still being set up: orders placed here are saved on this device only and are not yet sent to our team. To order now, email support@aureza.com.bd. No payment is taken online.</div>
   <form id="f" class="two" novalidate><div class="box">
     <div class="row2"><div class="field"><label>Full name *</label><input name="name" required></div>
     <div class="field"><label>Mobile (+880) *</label><input name="phone" required inputmode="tel" placeholder="01XXXXXXXXX"></div></div>
