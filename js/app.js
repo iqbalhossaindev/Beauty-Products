@@ -1,4 +1,4 @@
-/* AUREZA storefront prototype — shared logic.
+/* AUREZA storefront — shared logic.
    Cart/wishlist/orders live in localStorage for DEMO ONLY. In production these are server-side:
    prices, stock, coupons and totals must be validated on the server. */
 (function(){
@@ -77,10 +77,9 @@ A.refresh = () => {
 
 function header(){
   const nav = [["Shop All","shop.html"],...CATS.map(c => [c.name,"shop.html?cat="+c.slug]),["New Arrivals","shop.html?sort=new"],["Best Sellers","shop.html?sort=pop"],["Offers","shop.html?offers=1"],["Brands","brands.html"]];
-  return `<div class="demo-bar">Prototype with demonstration data — not a live store. No real orders or payments are processed.</div>
-  <header class="site"><div class="wrap">
+  return `<header class="site"><div class="wrap">
     <div class="head-row">
-      <a class="logo" href="index.html">AUREZA<small>BEAUTY WITHOUT DOUBT.</small></a>
+      <a class="logo" href="index.html"><span class="az-shine" data-text="AUREZA">AUREZA</span><small><span class="az-shine" data-text="BEAUTY WITHOUT DOUBT.">BEAUTY WITHOUT DOUBT.</span></small></a>
       <form class="search" action="shop.html"><input name="q" placeholder="Search products or brands" aria-label="Search"><button aria-label="Search">⌕</button></form>
       <div class="icons">
         <a href="account.html" aria-label="Account">Account</a>
@@ -93,17 +92,33 @@ function header(){
 function footer(){
   const social = [["WhatsApp",C.whatsapp],["Facebook",C.facebook],["Instagram",C.instagram]].filter(s => s[1]);
   return `<footer class="site"><div class="wrap"><div class="cols">
-    <div><a class="logo" style="color:#fff" href="index.html">AUREZA</a><p style="font-size:.85rem;margin-top:6px">${C.slogan}</p>
+    <div><a class="logo" style="color:#fff" href="index.html"><span class="az-shine" data-text="AUREZA">AUREZA</span></a><p style="font-size:.85rem;margin-top:6px"><span class="az-shine" data-text="${C.slogan}">${C.slogan}</span></p>
       <p style="font-size:.8rem;margin-top:8px">${C.domain.replace("https://","")}</p></div>
     <div><h4>Shop</h4>${CATS.map(c => `<a href="shop.html?cat=${c.slug}">${c.name}</a>`).join("")}</div>
     <div><h4>Help</h4><a href="track.html">Track Your Order</a><a href="contact.html">Contact Us</a><a href="info.html?p=faq">FAQ</a><a href="info.html?p=shipping">Shipping Policy</a><a href="info.html?p=returns">Return &amp; Refund Policy</a></div>
     <div><h4>Company</h4><a href="info.html?p=about">About AUREZA</a><a href="info.html?p=authenticity">Our Authenticity Promise</a><a href="info.html?p=privacy">Privacy Policy</a><a href="info.html?p=terms">Terms &amp; Conditions</a>
       <a href="mailto:${C.emails.support}">${C.emails.support}</a>
       ${social.map(s => `<a href="${esc(s[1])}">${s[0]}</a>`).join("")}</div>
-  </div><div class="legal">© ${new Date().getFullYear()} AUREZA. Demonstration build — product data, prices and stock are placeholders.</div></div></footer>`;
+  </div><div class="legal">© ${new Date().getFullYear()} AUREZA. All rights reserved.</div></div></footer>`;
+}
+
+
+function splash(){
+  try{ if(sessionStorage.getItem("az_splash")) return; sessionStorage.setItem("az_splash","1"); }catch{}
+  const svg='<svg class="az-boat" viewBox="0 0 200 130" fill="none" stroke="#C5A77E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M100 14v70"/><path d="M100 18c26 14 44 38 50 62h-50z" fill="rgba(197,167,126,.25)"/><path d="M96 28C74 42 58 60 52 80h44z" fill="rgba(197,167,126,.12)"/><path d="M30 92h140c-8 18-22 28-40 28H70c-18 0-32-10-40-28z" fill="rgba(197,167,126,.2)"/></svg>';
+  const d=document.createElement("div"); d.id="az-splash"; d.setAttribute("role","status"); d.setAttribute("aria-label","Loading AUREZA");
+  d.innerHTML='<button class="az-skip" type="button">Skip</button><img class="az-boat" alt="" src="assets/boat.png" style="display:none"><div class="az-svg">'+svg+'</div><div class="az-wave"></div><div class="az-word"><span class="az-shine" data-text="AUREZA">AUREZA</span></div><div class="az-slogan"><span class="az-shine" data-text="'+C.slogan+'">'+C.slogan+'</span></div><div class="az-bar"><i></i></div>';
+  const img=d.querySelector("img.az-boat"), box=d.querySelector(".az-svg");
+  // If you add assets/boat.png it replaces the built-in boat drawing.
+  img.onload=()=>{box.style.display="none"; img.style.display="block";};
+  document.body.appendChild(d);
+  const close=()=>{ d.classList.add("hide"); setTimeout(()=>d.remove(),800); };
+  d.querySelector(".az-skip").onclick=close; d.onclick=close;
+  setTimeout(close,3300);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  splash();
   const h = $("#site-header"), f = $("#site-footer");
   if (h) h.innerHTML = header(); if (f) f.innerHTML = footer();
   A.refresh();
